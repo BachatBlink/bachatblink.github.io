@@ -576,6 +576,21 @@
     }
 
   </style>
+<style id="bb-universal-product-overview">
+.bb-product-card{cursor:pointer;overflow:hidden;position:relative}.bb-product-card:hover{transform:translateY(-8px) scale(1.012);box-shadow:0 20px 42px rgba(18,59,112,.17);border-color:#b9d1ef}
+.bb-product-image{background:linear-gradient(145deg,#f8fbff,#edf3fb);transition:background .25s}.bb-product-image img{transition:transform .4s ease}.bb-product-card:hover .bb-product-image img{transform:scale(1.08)}
+.bb-product-card:focus-visible{outline:3px solid #f59e0b;outline-offset:3px}.bb-overview-hint{font-size:10px;font-weight:800;letter-spacing:.35px;color:#6480a2;margin:8px 0 10px}
+.bb-overview-modal{position:fixed;inset:0;z-index:1000;background:rgba(4,17,36,.78);backdrop-filter:blur(9px);display:none;align-items:center;justify-content:center;padding:18px}.bb-overview-modal.open{display:flex;animation:bbModalFade .2s ease}
+.bb-overview-panel{position:relative;width:min(880px,100%);max-height:92vh;overflow:auto;background:#fff;border-radius:24px;box-shadow:0 30px 90px rgba(0,0,0,.4);display:grid;grid-template-columns:1fr 1fr;animation:bbModalPop .25s ease}
+.bb-overview-image{min-height:370px;padding:32px;background:linear-gradient(145deg,#f3f8ff,#e6eef9);display:flex;align-items:center;justify-content:center;border-radius:24px 0 0 24px}.bb-overview-image img{max-width:100%;max-height:410px;object-fit:contain;filter:drop-shadow(0 14px 18px rgba(16,47,88,.15))}
+.bb-overview-info{padding:42px 34px;display:flex;flex-direction:column;justify-content:center}.bb-overview-store{font-size:11px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:#3475bd}.bb-overview-info h2{font-size:23px;line-height:1.4;color:#102b4f;margin:12px 0 18px}
+.bb-overview-price{font-size:31px;font-weight:800;color:#123b70}.bb-overview-mrp{font-size:14px;color:#94a3b8;text-decoration:line-through;margin-left:9px}.bb-overview-saving{align-self:flex-start;margin:13px 0;background:#e7f8ef;color:#147a45;border-radius:30px;padding:7px 11px;font-size:12px;font-weight:800}
+.bb-overview-note{font-size:12px;line-height:1.7;color:#64748b;margin:10px 0 22px}.bb-overview-buy{display:block;text-align:center;padding:14px;border-radius:12px;background:linear-gradient(110deg,#123b70,#2369b4);color:#fff!important;font-size:13px;font-weight:800;box-shadow:0 10px 22px rgba(18,59,112,.22)}
+.bb-overview-close{position:absolute;right:14px;top:14px;z-index:2;width:40px;height:40px;border:0;border-radius:50%;background:#eaf0f8;color:#18385e;font-size:24px;cursor:pointer}
+@keyframes bbModalFade{from{opacity:0}to{opacity:1}}@keyframes bbModalPop{from{opacity:0;transform:translateY(12px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
+@media(max-width:650px){.bb-overview-panel{grid-template-columns:1fr;max-height:94vh}.bb-overview-image{min-height:210px;padding:20px;border-radius:24px 24px 0 0}.bb-overview-image img{max-height:220px}.bb-overview-info{padding:22px}.bb-overview-info h2{font-size:19px}.bb-overview-price{font-size:26px}}
+@media(prefers-reduced-motion:reduce){.bb-product-card,.bb-product-image img,.bb-overview-modal,.bb-overview-panel{animation:none!important;transition:none!important}}
+</style>
 </head>
 <body>
 
@@ -790,6 +805,7 @@
     </footer>
   </div>
 
+<div class="bb-overview-modal" id="bb-product-overview" role="dialog" aria-modal="true" aria-labelledby="bb-overview-title"><div class="bb-overview-panel"><button class="bb-overview-close" id="bb-overview-close" type="button" aria-label="Close product overview">×</button><div class="bb-overview-image"><img id="bb-overview-img" alt=""></div><div class="bb-overview-info"><span class="bb-overview-store" id="bb-overview-store"></span><h2 id="bb-overview-title"></h2><div><span class="bb-overview-price" id="bb-overview-price"></span><span class="bb-overview-mrp" id="bb-overview-mrp"></span></div><span class="bb-overview-saving" id="bb-overview-saving" hidden></span><p class="bb-overview-note">Check product details and the current listed price before purchasing. Prices, offers and availability may change on the retailer's website.</p><a class="bb-overview-buy" id="bb-overview-buy" target="_blank" rel="nofollow sponsored noopener noreferrer">VIEW DEAL AT STORE →</a></div></div></div>
 <script>
 (function () {
   "use strict";
@@ -920,8 +936,37 @@
     return element;
   }
 
+  const overviewModal = document.getElementById("bb-product-overview");
+  function openProductOverview(product) {
+    const current = parsePrice(product.CurrentPrice), mrp = parsePrice(product.MRP);
+    const image = document.getElementById("bb-overview-img");
+    image.src = safeURL(product.ProductImage); image.alt = safeText(product.ProductName, "Product");
+    document.getElementById("bb-overview-store").textContent = safeText(product.Store, "Online Store") + " · " + safeText(product.Category, "Deals");
+    document.getElementById("bb-overview-title").textContent = safeText(product.ProductName, "Product");
+    document.getElementById("bb-overview-price").textContent = Number.isFinite(current) && current > 0 ? money(current) : "Check price";
+    document.getElementById("bb-overview-mrp").textContent = Number.isFinite(mrp) && Number.isFinite(current) && mrp > current ? money(mrp) : "";
+    const saving = document.getElementById("bb-overview-saving");
+    saving.hidden = !(Number.isFinite(mrp) && Number.isFinite(current) && mrp > current);
+    saving.textContent = saving.hidden ? "" : Math.round(((mrp-current)/mrp)*100) + "% OFF · You save " + money(mrp-current);
+    const buy = document.getElementById("bb-overview-buy");
+    buy.href = safeURL(product.AffiliateURL); buy.textContent = "VIEW ON " + safeText(product.Store, "STORE").toUpperCase() + " →";
+    overviewModal.classList.add("open"); document.body.style.overflow = "hidden";
+    document.getElementById("bb-overview-close").focus();
+  }
+  function closeProductOverview() { overviewModal.classList.remove("open"); document.body.style.overflow = ""; }
+  document.getElementById("bb-overview-close").addEventListener("click", closeProductOverview);
+  overviewModal.addEventListener("click", function (event) { if (event.target === overviewModal) closeProductOverview(); });
+  document.addEventListener("keydown", function (event) { if (event.key === "Escape" && overviewModal.classList.contains("open")) closeProductOverview(); });
+
   function createCard(product) {
     const card = makeElement("article", "", "bb-product-card");
+    card.tabIndex = 0;
+    card.setAttribute("role", "button");
+    card.setAttribute("aria-label", "View product overview: " + safeText(product.ProductName, "Product"));
+    card.addEventListener("click", function () { openProductOverview(product); });
+    card.addEventListener("keydown", function (event) {
+      if (event.key === "Enter" || event.key === " ") { event.preventDefault(); openProductOverview(product); }
+    });
     const current = parsePrice(product.CurrentPrice);
     const mrp = parsePrice(product.MRP);
     const hasCurrent = Number.isFinite(current) && current > 0;
@@ -992,7 +1037,9 @@
       button.style.opacity = "0.65";
       button.style.pointerEvents = "none";
     }
+    button.addEventListener("click", function (event) { event.stopPropagation(); });
     card.appendChild(button);
+    card.appendChild(makeElement("div", "CLICK FOR PRODUCT OVERVIEW", "bb-overview-hint"));
 
     card.dataset.category = category.trim().toLowerCase();
     card.dataset.store = store.trim().toLowerCase();
