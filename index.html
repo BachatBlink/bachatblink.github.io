@@ -702,9 +702,16 @@
     <!-- FLIPKART DEALS - SEPARATE FROM AMAZON AND MEESHO -->
     <section class="bb-section" id="bb-flipkart-deals">
       <div class="bb-section-heading">
-        <h2>🛒 Flipkart Electronics Under ₹2,000</h2>
+        <h2>🛒 Flipkart Deals</h2>
       </div>
-      <p class="bb-section-sub">20 budget-friendly electronics and accessories from Flipkart. These are direct product links, not affiliate offers. Prices may change.</p>
+      <p class="bb-section-sub">Trending Flipkart offers across mobiles, electronics and accessories. These are direct product links, not affiliate offers. Prices may change.</p>
+      <h3 style="margin:18px 0 12px;color:var(--navy-dark);">📱 Mobiles – Huge Discounts</h3>
+      <div id="bb-flipkart-mobiles" class="bb-live-grid">
+        <div class="bb-skeleton"></div>
+        <div class="bb-skeleton"></div>
+        <div class="bb-skeleton"></div>
+      </div>
+      <h3 style="margin:24px 0 12px;color:var(--navy-dark);">⚡ Electronics & Accessories</h3>
       <div id="bb-flipkart-products" class="bb-live-grid">
         <div class="bb-skeleton"></div>
         <div class="bb-skeleton"></div>
@@ -874,6 +881,7 @@
   const filterBar = document.getElementById("bb-filter-bar");
   const meeshoGrid = document.getElementById("bb-meesho-products");
   const flipkartGrid = document.getElementById("bb-flipkart-products");
+  const flipkartMobilesGrid = document.getElementById("bb-flipkart-mobiles");
   const searchInput = document.getElementById("bb-search-input");
   const searchBtn = document.getElementById("bb-search-btn");
   const topNav = document.getElementById("bb-top-nav");
@@ -1004,6 +1012,7 @@
     rail.replaceChildren();
     meeshoGrid.replaceChildren();
     flipkartGrid.replaceChildren();
+    flipkartMobilesGrid.replaceChildren();
 
     if (!products.length) {
       showEmptyState(grid, "Today's deals are being updated. Please check back soon!");
@@ -1011,6 +1020,7 @@
       filterBar.replaceChildren();
       showEmptyState(meeshoGrid, "Meesho finds will appear here once added.");
       showEmptyState(flipkartGrid, "Flipkart electronics will appear here once added.");
+      showEmptyState(flipkartMobilesGrid, "Flipkart mobile deals will appear here once added.");
       return;
     }
 
@@ -1019,7 +1029,19 @@
     });
 
     // Keep Flipkart products in their own section, separate from Amazon and Meesho.
-    const flipkartProducts = products.filter(product => safeText(product.Store, "").trim().toLowerCase() === "flipkart");
+    const flipkartProducts = products.filter(product =>
+      safeText(product.Store, "").trim().toLowerCase() === "flipkart" &&
+      safeText(product.Category, "").trim().toLowerCase() !== "mobiles"
+    );
+    const flipkartMobiles = products.filter(product =>
+      safeText(product.Store, "").trim().toLowerCase() === "flipkart" &&
+      safeText(product.Category, "").trim().toLowerCase() === "mobiles"
+    );
+    if (flipkartMobiles.length) {
+      flipkartMobiles.forEach(function (product) { flipkartMobilesGrid.appendChild(createCard(product)); });
+    } else {
+      showEmptyState(flipkartMobilesGrid, "New Flipkart mobile deals are coming soon.");
+    }
     if (flipkartProducts.length) {
       flipkartProducts.forEach(function (product) { flipkartGrid.appendChild(createCard(product)); });
     } else {
