@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Flipkart Deals & Categories | BachatBlink</title>
+  <meta name="description" content="Explore Flipkart mobile, electronics and grocery deals curated by BachatBlink.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    *{box-sizing:border-box}body{margin:0;background:#f1f5f9;color:#172033;font-family:'Plus Jakarta Sans',Arial,sans-serif}
+    a{text-decoration:none;color:inherit}.top{background:#123b70;color:#fff;padding:13px max(18px,calc((100% - 1240px)/2));display:flex;align-items:center;justify-content:space-between;gap:16px}
+    .brand{font-size:23px;font-weight:800;letter-spacing:-.7px}.brand span{color:#fbbf24}.back{font-size:13px;font-weight:700;background:#ffffff1c;padding:10px 15px;border-radius:9px}
+    .storebar{background:#fff;box-shadow:0 3px 14px #0f172a0c;padding:18px max(18px,calc((100% - 1240px)/2));display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+    .storemark{font-size:24px;font-weight:800;color:#123b70}.storemark small{display:block;color:#64748b;font-size:11px;font-weight:600;margin-top:2px}
+    .search{margin-left:auto;display:flex;max-width:440px;flex:1;min-width:220px}.search input{width:100%;border:1px solid #dbe3ee;border-radius:9px 0 0 9px;padding:12px;font:inherit;outline:none}.search button{border:0;background:#123b70;color:white;font-weight:700;padding:0 18px;border-radius:0 9px 9px 0;cursor:pointer}
+    .categories{position:sticky;top:0;z-index:10;background:#fff;border-top:1px solid #edf0f5;border-bottom:1px solid #dfe6ef;display:flex;justify-content:center;gap:10px;padding:12px;overflow:auto}
+    .categories a{white-space:nowrap;padding:10px 20px;border-radius:24px;background:#f1f5f9;color:#334155;font-size:13px;font-weight:800}.categories a:hover{background:#123b70;color:#fff}
+    main{max-width:1240px;margin:24px auto;padding:0 18px}.hero{background:linear-gradient(110deg,#092b58,#1d62ae);border-radius:18px;color:#fff;padding:28px 32px;margin-bottom:25px;display:flex;justify-content:space-between;align-items:center;gap:20px}.hero h1{font-size:28px;margin:0 0 8px}.hero p{margin:0;color:#dbeafe;font-size:13px}.hero .emoji{font-size:64px}
+    .section{margin:26px 0 34px;scroll-margin-top:78px}.heading{display:flex;align-items:end;justify-content:space-between;gap:10px;margin-bottom:14px}.heading h2{font-size:22px;margin:0;color:#0b2548}.heading p{font-size:12px;color:#64748b;margin:0}
+    .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:17px}.card{position:relative;background:#fff;border:1px solid #e2e8f0;border-radius:15px;padding:14px;display:flex;flex-direction:column;box-shadow:0 4px 13px #0f172a08;transition:.2s}.card:hover{transform:translateY(-4px);box-shadow:0 12px 24px #123b7018}
+    .photo{height:178px;background:#f8fafc;border-radius:10px;display:flex;align-items:center;justify-content:center;margin-bottom:12px;padding:8px}.photo img{max-width:100%;max-height:160px;object-fit:contain}.off{position:absolute;top:22px;left:22px;background:#dc2626;color:white;border-radius:6px;padding:5px 8px;font-size:10px;font-weight:800}
+    .name{font-size:13px;line-height:1.5;font-weight:700;min-height:40px;margin:0 0 10px}.price{font-size:20px;font-weight:800;color:#102f58}.mrp{font-size:12px;color:#94a3b8;text-decoration:line-through;margin-left:6px}.buy{margin-top:auto;background:#123b70;color:white;text-align:center;padding:11px;border-radius:9px;font-size:12px;font-weight:800;margin-top:13px}.buy:hover{background:#f59e0b;color:#14213d}
+    .empty{background:#fff;border:1px dashed #cbd5e1;border-radius:14px;padding:28px;text-align:center;color:#64748b;font-size:13px}.empty strong{display:block;color:#123b70;font-size:16px;margin-bottom:5px}
+    footer{text-align:center;padding:24px;color:#64748b;font-size:12px}
+    @media(max-width:900px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:650px){.top{padding:12px 16px}.brand{font-size:20px}.storebar{padding:14px 16px}.search{order:2;flex-basis:100%;max-width:none}.categories{justify-content:flex-start}.hero{padding:22px; margin-bottom:20px}.hero h1{font-size:22px}.hero .emoji{font-size:44px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.card{padding:10px}.photo{height:135px}.photo img{max-height:120px}.heading h2{font-size:18px}}
+  </style>
+</head>
+<body>
+  <div class="top"><a class="brand" href="index.html">Bachat<span>Blink</span></a><a class="back" href="index.html">← Back to Home</a></div>
+  <div class="storebar"><div class="storemark">Flipkart Deals<small>Smart picks. Better prices.</small></div><div class="search"><input id="search" type="search" placeholder="Search Flipkart products..."><button id="searchBtn">Search</button></div></div>
+  <nav class="categories"><a href="#mobiles">📱 Mobiles</a><a href="#electronics">⚡ Electronics</a><a href="#groceries">🛒 Groceries</a></nav>
+  <main>
+    <section class="hero"><div><h1>Flipkart Shopping Zone</h1><p>Explore deals by category, compare prices and shop your favourites.</p></div><div class="emoji">🛍️</div></section>
+    <section class="section" id="mobiles"><div class="heading"><h2>📱 Mobiles</h2><p>Latest mobile offers</p></div><div class="grid" id="mobileGrid"><div class="empty">Loading mobile deals…</div></div></section>
+    <section class="section" id="electronics"><div class="heading"><h2>⚡ Electronics</h2><p>Gadgets and accessories</p></div><div class="grid" id="electronicsGrid"><div class="empty">Loading electronics…</div></div></section>
+    <section class="section" id="groceries"><div class="heading"><h2>🛒 Groceries</h2><p>Daily essentials</p></div><div class="empty"><strong>Groceries are coming soon!</strong>We’ll add Flipkart grocery offers here when available.</div></section>
+  </main>
+  <footer>© BachatBlink · Smart Shopping. Bigger Savings.</footer>
+  <script>
+    const parseCSV = text => { const rows=[];let row=[],cell="",quoted=false;for(let i=0;i<text.length;i++){const c=text[i],n=text[i+1];if(c==='"'&&quoted&&n==='"'){cell+='"';i++;}else if(c==='"'){quoted=!quoted;}else if(c===","&&!quoted){row.push(cell);cell="";}else if((c==="\\n"||c==="\\r")&&!quoted){if(c==="\\r"&&n==="\\n")i++;row.push(cell);if(row.some(v=>v.trim()))rows.push(row);row=[];cell="";}else cell+=c;}if(cell.length||row.length){row.push(cell);rows.push(row);}const headers=(rows.shift()||[]).map(v=>v.trim().replace(/^\\uFEFF/,""));return rows.map(values=>{const p={};headers.forEach((h,i)=>p[h]=(values[i]||"").trim());return p;}).filter(p=>p.ProductName&&p.AffiliateURL);};
+    const money=n=>"₹"+Number(n).toLocaleString("en-IN");const price=n=>Number(String(n||"").replace(/[^0-9.]/g,""));
+    function card(p){const el=document.createElement("article");el.className="card";const mrp=price(p.MRP),current=price(p.CurrentPrice);if(mrp>current&&current>0){const badge=document.createElement("span");badge.className="off";badge.textContent=Math.round((mrp-current)/mrp*100)+"% OFF";el.appendChild(badge);}const photo=document.createElement("div");photo.className="photo";const img=document.createElement("img");img.src=p.ProductImage||"";img.alt=p.ProductName;img.loading="lazy";img.onerror=()=>{photo.textContent="Image unavailable";};photo.appendChild(img);el.appendChild(photo);const name=document.createElement("p");name.className="name";name.textContent=p.ProductName;el.appendChild(name);const prices=document.createElement("div");prices.innerHTML='<span class="price">'+money(current)+'</span>'+(mrp>current?'<span class="mrp">'+money(mrp)+'</span>':"");el.appendChild(prices);const link=document.createElement("a");link.className="buy";link.href=p.AffiliateURL;link.target="_blank";link.rel="noopener noreferrer";link.textContent="VIEW ON FLIPKART →";el.appendChild(link);return el;}
+    function show(list,grid,emptyText){grid.replaceChildren();if(!list.length){const e=document.createElement("div");e.className="empty";e.textContent=emptyText;grid.appendChild(e);return;}list.forEach(p=>grid.appendChild(card(p)));}
+    let flipkart=[];function render(){const q=document.getElementById("search").value.trim().toLowerCase();const filtered=flipkart.filter(p=>!q||(p.ProductName+" "+p.Category).toLowerCase().includes(q));show(filtered.filter(p=>p.Category.toLowerCase()==="mobiles"),document.getElementById("mobileGrid"),"No mobile deals match your search.");show(filtered.filter(p=>p.Category.toLowerCase()!=="mobiles"&&p.Category.toLowerCase()!=="groceries"),document.getElementById("electronicsGrid"),"No electronics deals match your search.");}
+    fetch("products.csv",{cache:"no-store"}).then(r=>{if(!r.ok)throw Error("Catalogue unavailable");return r.text();}).then(t=>{flipkart=parseCSV(t).filter(p=>p.Store.trim().toLowerCase()==="flipkart");render();}).catch(()=>{show([],document.getElementById("mobileGrid"),"Deals could not be loaded. Please refresh.");show([],document.getElementById("electronicsGrid"),"Deals could not be loaded. Please refresh.");});
+    document.getElementById("searchBtn").addEventListener("click",render);document.getElementById("search").addEventListener("input",render);document.getElementById("search").addEventListener("keydown",e=>{if(e.key==="Enter")render();});
+  </script>
+</body>
+</html>
