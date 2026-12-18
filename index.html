@@ -919,7 +919,8 @@
     const hasCurrent = Number.isFinite(current) && current > 0;
     const hasMrp = Number.isFinite(mrp) && mrp > 0;
 
-    if (hasCurrent && hasMrp && mrp > current) {
+    const isAmazonProduct = safeText(product.Store, "").trim().toLowerCase() === "amazon.in" || safeText(product.Store, "").trim().toLowerCase() === "amazon";
+    if (!isAmazonProduct && hasCurrent && hasMrp && mrp > current) {
       card.appendChild(makeElement(
         "span",
         Math.round(((mrp - current) / mrp) * 100) + "% OFF",
