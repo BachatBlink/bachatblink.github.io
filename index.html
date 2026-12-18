@@ -668,7 +668,7 @@
     <!-- TRENDING DEALS SLIDER -->
     <section class="bb-section" id="bb-trending">
       <div class="bb-section-heading">
-        <h2>🔥 Trending Loot Deals</h2>
+        <h2>🔥 Latest Trending Deals</h2>
         <a href="#bb-latest-deals">View All Deals →</a>
       </div>
       <p class="bb-section-sub">Fast-selling deals shoppers are grabbing right now.</p>
@@ -771,119 +771,77 @@
    * ProductName, Store, Category, CurrentPrice, MRP,
    * ProductImage, AffiliateURL
    */
-  const products = [
-    {
-      ProductName: "boAt Airdopes 161 TWS Earbuds with ASAP™ Charge, 17H Playtime, IWP™, Immersive Audio, IPX5, Touch Controls (Pebble Black)",
-      Store: "Amazon.in",
-      Category: "Electronics",
-      CurrentPrice: 799,
-      MRP: 2490,
-      ProductImage: "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/41B+A1D0cRL._SL1500_.jpg",
-      AffiliateURL: "https://link.amazon/B0hXMs04m"
-    },
-    {
-      ProductName: "Noise Newly Launch ALT Buds (S) Truly Wireless Earbuds with 45H Playtime, Quad Mic with ENC, App Support, Instacharge, Dual Pairing, Low Latency for Gaming, 11mm Driver, BT V6.0 (Chosen Black)",
-      Store: "Amazon.in",
-      Category: "Electronics",
-      CurrentPrice: 1499,
-      MRP: 1899,
-      ProductImage: "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/51rnnhAvM9L._SL1500_.jpg",
-      AffiliateURL: "https://link.amazon/B04a4CDNL"
-    },
-    {
-      ProductName: "GOBOULT Z40 Pro v2.0 in Ear Earbuds with ANC, 100H Playtime, Amp App Support, Active Noise Cancellation, Quad Mic ENC, Dual Device Pairing, 13mm Driver, Bluetooth 5.4 Wireless (Jungle Green)",
-      Store: "Amazon.in",
-      Category: "Electronics",
-      CurrentPrice: 1499,
-      MRP: 5999,
-      ProductImage: "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/711W9kvjXpL._SL1500_.jpg",
-      AffiliateURL: "https://link.amazon/B0iklLSqw"
-    },
-    {
-      ProductName: "boAt 2026 Launch Airdopes Plus 222 with Immersive Spatial Audio, 60 Hrs Battery, 13mm Drivers, Hearables App Support, Multi Connect, Voice Assistant TWS Earbuds with Mic (Carbon Black)",
-      Store: "Amazon.in",
-      Category: "Electronics",
-      CurrentPrice: 1099,
-      MRP: 2499,
-      ProductImage: "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/619e8rXtoiL._SL1500_.jpg",
-      AffiliateURL: "https://link.amazon/B0grwXgm3"
-    },
-    {
-      ProductName: "boAt Airdopes 213, 50H Battery, ENx Tech, Beast Mode, ASAP Charge, Bluetooth Earbuds, TWS Ear Buds Wireless Earphones with Mic (Shadow Black)",
-      Store: "Amazon.in",
-      Category: "Electronics",
-      CurrentPrice: 948,
-      MRP: 3290,
-      ProductImage: "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/31Um0794PTL.jpg",
-      AffiliateURL: "https://link.amazon/B0efaUx7U"
-    }
-    ,{
-      ProductName: "Bajaj Dry Iron DX 15 1000 Watts with Duraglide Soleplate",
-      Store: "Amazon.in",
-      Category: "Home & Kitchen",
-      CurrentPrice: 610,
-      MRP: 1320,
-      ProductImage: "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/41Z-7ixV4zL._SL1100_.jpg",
-      AffiliateURL: "https://link.amazon/B0cUcp8ef"
-    },
-    {
-      ProductName: "Amazon Basics 1.5L Electric Kettle",
-      Store: "Amazon.in",
-      Category: "Home & Kitchen",
-      CurrentPrice: 740,
-      MRP: 2699,
-      ProductImage: "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/6169w4FhzaL._SL1500_.jpg",
-      AffiliateURL: "https://link.amazon/B0cmJ1fxV"
-    },
-    {
-      ProductName: "Lifelong LLMG23 Power Pro Mixer Grinder",
-      Store: "Amazon.in",
-      Category: "Home & Kitchen",
-      CurrentPrice: 1289,
-      MRP: 3500,
-      ProductImage: "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/619ddeOzbGL._SL1500_.jpg",
-      AffiliateURL: "https://link.amazon/B0gj3qJDM"
-    },
-    {
-      ProductName: "Amazon Basics 600W Vacuum Cleaner",
-      Store: "Amazon.in",
-      Category: "Home & Kitchen",
-      CurrentPrice: 1799,
-      MRP: 3099,
-      ProductImage: "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/61wnVG388kL._SL1500_.jpg",
-      AffiliateURL: "https://link.amazon/B0bDjxVSz"
-    },
-    {
-      ProductName: "AGARO Regal Nutri Blender 400W",
-      Store: "Amazon.in",
-      Category: "Home & Kitchen",
-      CurrentPrice: 2299,
-      MRP: 3499,
-      ProductImage: "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/71vCBEGEQjL._SL1500_.jpg",
-      AffiliateURL: "https://link.amazon/B014cd2cN"
-    }
-    
-,
-{
-  ProductName: "Portable Mini Projector, 4K 1080P Full HD Projector, WiFi 5G BT 5.0, 180° Rotatable, Android 11",
-  Store: "Amazon.in",
-  Category: "Electronics",
-  CurrentPrice: 2999,
-  MRP: 6999,
-  ProductImage: "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/61UJVdbAsbL._SL1500_.jpg",
-  AffiliateURL: "https://link.amazon/B01J1e5UJ"
-},
-{
-  ProductName: "Electric Portable Mini Space Warmer, Compact Winter Heater, Durable Build, 5 Years Warranty",
-  Store: "Amazon.in",
-  Category: "Home & Kitchen",
-  CurrentPrice: 799,
-  MRP: 999,
-  ProductImage: "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/61V4pvyQZcL.jpg",
-  AffiliateURL: "https://link.amazon/B0j8Q6Swp"
-}
+  /*
+   * BACHATBLINK BULK PRODUCT CATALOGUE
+   * Product records are loaded from products.csv in the same GitHub repository.
+   * Add products by adding rows to that CSV file; keep the header row unchanged.
+   */
+  let products = [];
 
-  ];
+  function parseCSV(text) {
+    const rows = [];
+    let row = [];
+    let cell = "";
+    let quoted = false;
+
+    for (let i = 0; i < text.length; i++) {
+      const char = text[i];
+      const next = text[i + 1];
+
+      if (char === '"' && quoted && next === '"') {
+        cell += '"';
+        i++;
+      } else if (char === '"') {
+        quoted = !quoted;
+      } else if (char === "," && !quoted) {
+        row.push(cell);
+        cell = "";
+      } else if ((char === "\n" || char === "\r") && !quoted) {
+        if (char === "\r" && next === "\n") i++;
+        row.push(cell);
+        if (row.some(value => value.trim() !== "")) rows.push(row);
+        row = [];
+        cell = "";
+      } else {
+        cell += char;
+      }
+    }
+
+    if (cell.length || row.length) {
+      row.push(cell);
+      if (row.some(value => value.trim() !== "")) rows.push(row);
+    }
+
+    if (!rows.length) return [];
+    const headers = rows.shift().map(value => value.trim().replace(/^\uFEFF/, ""));
+    return rows.map(values => {
+      const product = {};
+      headers.forEach((header, index) => {
+        product[header] = (values[index] || "").trim();
+      });
+      return product;
+    }).filter(product => product.ProductName && product.AffiliateURL);
+  }
+
+  async function loadProducts() {
+    try {
+      const response = await fetch("products.csv", { cache: "no-store" });
+      if (!response.ok) throw new Error("Could not load products.csv");
+      const csvText = await response.text();
+      products = parseCSV(csvText);
+      if (!products.length) throw new Error("No valid product rows found in products.csv");
+      renderProducts();
+    } catch (error) {
+      console.error("BachatBlink product catalogue:", error);
+      showEmptyState(
+        grid,
+        "Deals could not be loaded. Please check that products.csv is uploaded beside index.html."
+      );
+      showEmptyState(rail, "Trending deals will appear here once the product catalogue loads.");
+      filterBar.replaceChildren();
+    }
+  }
+
 
   const grid = document.getElementById("bb-products-grid");
   const rail = document.getElementById("bb-trending-rail");
@@ -1027,7 +985,9 @@
       grid.appendChild(createCard(product));
     });
 
-    products.slice(0, 10).forEach(function (product) {
+    // Show the 10 most recently added products in the Trending Deals rail.
+    // New CSV rows are appended at the bottom, so reverse before taking 10.
+    [...products].reverse().slice(0, 10).forEach(function (product) {
       rail.appendChild(createCard(product));
     });
 
@@ -1179,7 +1139,7 @@
     rail.scrollBy({ left: 560, behavior: "smooth" });
   });
 
-  renderProducts();
+  loadProducts();
 })();
 </script>
 </body>
