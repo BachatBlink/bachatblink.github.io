@@ -1149,7 +1149,7 @@
         return;
       }
       if (button.dataset.filterType === "store" && button.dataset.filterVal === "flipkart") {
-        document.getElementById("bb-flipkart-deals").scrollIntoView({ behavior: "smooth" });
+        window.location.href = "flipkart.html";
         return;
       }
       setActiveFilter(button.dataset.filterType, button.dataset.filterVal);
@@ -1159,6 +1159,10 @@
 
   document.querySelectorAll("[data-quick-store]").forEach(function (storePill) {
     storePill.addEventListener("click", function () {
+      if (storePill.dataset.quickStore.toLowerCase() === "flipkart") {
+        window.location.href = "flipkart.html";
+        return;
+      }
       if (storePill.dataset.quickStore.toLowerCase() === "meesho") {
         document.getElementById("bb-meesho-deals").scrollIntoView({ behavior: "smooth" });
         return;
