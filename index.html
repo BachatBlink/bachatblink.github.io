@@ -397,8 +397,7 @@
       align-items: center;
       justify-content: center;
       overflow: hidden;
-      margin-bottom: 14px;
-      background: #f8fafc;
+      margin-bottom: 14px;      background: #f8fafc;
       border-radius: 12px;
       padding: 10px;
     }
@@ -700,6 +699,19 @@
     </section>
 
 
+    <!-- MEESHO DEALS - SEPARATE FROM AMAZON AND OTHER STORE DEALS -->
+    <section class="bb-section" id="bb-meesho-deals">
+      <div class="bb-section-heading">
+        <h2>🛒 Meesho Finds Under ₹2,000</h2>
+      </div>
+      <p class="bb-section-sub">Budget-friendly gadgets and mobile accessories from Meesho. These are direct product links, not affiliate offers.</p>
+      <div id="bb-meesho-products" class="bb-live-grid">
+        <div class="bb-skeleton"></div>
+        <div class="bb-skeleton"></div>
+        <div class="bb-skeleton"></div>
+      </div>
+    </section>
+
     <!-- FOOTER -->
     <footer class="bb-footer">
       <div class="bb-footer-inner">
@@ -777,6 +789,7 @@
    * Add products by adding rows to that CSV file; keep the header row unchanged.
    */
   let products = [];
+  let mainProducts = [];
 
   function parseCSV(text) {
     const rows = [];
@@ -797,8 +810,7 @@
         row.push(cell);
         cell = "";
       } else if ((char === "\n" || char === "\r") && !quoted) {
-        if (char === "\r" && next === "\n") i++;
-        row.push(cell);
+        if (char === "\r" && next === "\n") i++;        row.push(cell);
         if (row.some(value => value.trim() !== "")) rows.push(row);
         row = [];
         cell = "";
@@ -829,6 +841,7 @@
       if (!response.ok) throw new Error("Could not load products.csv");
       const csvText = await response.text();
       products = parseCSV(csvText);
+      mainProducts = products.filter(product => safeText(product.Store, "").trim().toLowerCase() !== "meesho");
       if (!products.length) throw new Error("No valid product rows found in products.csv");
       renderProducts();
     } catch (error) {
@@ -846,6 +859,7 @@
   const grid = document.getElementById("bb-products-grid");
   const rail = document.getElementById("bb-trending-rail");
   const filterBar = document.getElementById("bb-filter-bar");
+  const meeshoGrid = document.getElementById("bb-meesho-products");
   const searchInput = document.getElementById("bb-search-input");
   const searchBtn = document.getElementById("bb-search-btn");
   const topNav = document.getElementById("bb-top-nav");
@@ -942,14 +956,14 @@
     const affiliateURL = safeURL(product.AffiliateURL);
     const button = makeElement(
       "a",
-      affiliateURL ? "GRAB DEAL →" : "Deal link coming soon",
+      affiliateURL ? (store.trim().toLowerCase() === "meesho" ? "VIEW ON MEESHO →" : "GRAB DEAL →") : "Deal link coming soon",
       "bb-buy-button"
     );
 
     if (affiliateURL) {
       button.href = affiliateURL;
       button.target = "_blank";
-      button.rel = "nofollow sponsored noopener noreferrer";
+      button.rel = store.trim().toLowerCase() === "meesho" ? "nofollow noopener noreferrer" : "nofollow sponsored noopener noreferrer";
     } else {
       button.setAttribute("aria-disabled", "true");
       button.style.opacity = "0.65";
@@ -973,21 +987,30 @@
   function renderProducts() {
     grid.replaceChildren();
     rail.replaceChildren();
+    meeshoGrid.replaceChildren();
 
     if (!products.length) {
       showEmptyState(grid, "Today's deals are being updated. Please check back soon!");
       showEmptyState(rail, "Trending deals will appear here soon.");
       filterBar.replaceChildren();
+      showEmptyState(meeshoGrid, "Meesho finds will appear here once added.");
       return;
     }
 
-    products.forEach(function (product) {
+    mainProducts.forEach(function (product) {
       grid.appendChild(createCard(product));
     });
 
-    // Show the 10 most recently added products in the Trending Deals rail.
-    // New CSV rows are appended at the bottom, so reverse before taking 10.
-    [...products].reverse().slice(0, 10).forEach(function (product) {
+    // Keep Meesho products in their own section, separate from the main deals.
+    const meeshoProducts = products.filter(product => safeText(product.Store, "").trim().toLowerCase() === "meesho");
+    if (meeshoProducts.length) {
+      meeshoProducts.forEach(function (product) { meeshoGrid.appendChild(createCard(product)); });
+    } else {
+      showEmptyState(meeshoGrid, "New Meesho finds are coming soon.");
+    }
+
+    // Trending rail contains only non-Meesho products.
+    [...mainProducts].reverse().slice(0, 10).forEach(function (product) {
       rail.appendChild(createCard(product));
     });
 
@@ -1014,7 +1037,7 @@
     });
 
     let empty = grid.querySelector(".bb-no-results");
-    if (!visibleCount && products.length) {
+    if (!visibleCount && mainProducts.length) {
       if (!empty) {
         empty = makeElement("p", "No deals match your search. Try another filter.", "bb-no-results");
         empty.style.cssText = "grid-column:1/-1;text-align:center;color:#64748b;padding:28px 12px;";
@@ -1046,8 +1069,8 @@
   function renderFilters() {
     filterBar.replaceChildren();
     const filters = [{ label: "All Deals", type: "all", value: "all" }];
-    const stores = [...new Set(products.map(p => safeText(p.Store, "Online Store").toLowerCase()))];
-    const categories = [...new Set(products.map(p => safeText(p.Category, "Other").toLowerCase()))];
+    const stores = [...new Set(mainProducts.map(p => safeText(p.Store, "Online Store").toLowerCase()))];
+    const categories = [...new Set(mainProducts.map(p => safeText(p.Category, "Other").toLowerCase()))];
 
     stores.forEach(store => filters.push({
       label: store.replace(/\b\w/g, letter => letter.toUpperCase()),
@@ -1074,6 +1097,10 @@
 
   topNav.querySelectorAll("button").forEach(function (button) {
     button.addEventListener("click", function () {
+      if (button.dataset.filterType === "store" && button.dataset.filterVal === "meesho") {
+        document.getElementById("bb-meesho-deals").scrollIntoView({ behavior: "smooth" });
+        return;
+      }
       setActiveFilter(button.dataset.filterType, button.dataset.filterVal);
       document.getElementById("bb-latest-deals").scrollIntoView({ behavior: "smooth" });
     });
@@ -1081,6 +1108,10 @@
 
   document.querySelectorAll("[data-quick-store]").forEach(function (storePill) {
     storePill.addEventListener("click", function () {
+      if (storePill.dataset.quickStore.toLowerCase() === "meesho") {
+        document.getElementById("bb-meesho-deals").scrollIntoView({ behavior: "smooth" });
+        return;
+      }
       setActiveFilter("store", storePill.dataset.quickStore.toLowerCase());
       document.getElementById("bb-latest-deals").scrollIntoView({ behavior: "smooth" });
     });
