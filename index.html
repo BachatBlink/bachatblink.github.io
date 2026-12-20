@@ -679,6 +679,18 @@
       <div class="bb-store-pill" data-quick-store="croma"><strong>Croma</strong><span>Gadget Offers</span></div>
     </div>
 
+    <!-- DAILY AMAZON DEALS: today's dated collection moves into the catalogue automatically on the next date -->
+    <section class="bb-section" id="bb-todays-deals">
+      <div class="bb-section-heading">
+        <h2>🔥 Today's Amazon Deals <span id="bb-today-date" style="font-size:13px;font-weight:700;color:#64748b;"></span></h2>
+        <span style="font-size:12px;font-weight:700;color:#16804a;">20 fresh picks daily</span>
+      </div>
+      <p class="bb-section-sub">Fresh Amazon offers selected for today. Yesterday's collection stays in the full product catalogue.</p>
+      <div id="bb-todays-deals-grid" class="bb-live-grid">
+        <div class="bb-skeleton"></div><div class="bb-skeleton"></div><div class="bb-skeleton"></div><div class="bb-skeleton"></div>
+      </div>
+    </section>
+
     <!-- TRENDING DEALS SLIDER -->
     <section class="bb-section" id="bb-trending">
       <div class="bb-section-heading">
@@ -826,6 +838,7 @@
    */
   let products = [];
   let mainProducts = [];
+  let todaysAmazonDeals = [];
 
   function parseCSV(text) {
     const rows = [];
@@ -877,7 +890,6 @@
       if (!response.ok) throw new Error("Could not load products.csv");
       const csvText = await response.text();
       products = parseCSV(csvText);
-      mainProducts = products.filter(product => !["meesho", "flipkart"].includes(safeText(product.Store, "").trim().toLowerCase()));
       if (!products.length) throw new Error("No valid product rows found in products.csv");
       renderProducts();
     } catch (error) {
@@ -892,6 +904,7 @@
   }
 
 
+  const todayGrid = document.getElementById("bb-todays-deals-grid");
   const grid = document.getElementById("bb-products-grid");
   const rail = document.getElementById("bb-trending-rail");
   const filterBar = document.getElementById("bb-filter-bar");
@@ -1055,6 +1068,7 @@
   }
 
   function renderProducts() {
+    todayGrid.replaceChildren();
     grid.replaceChildren();
     rail.replaceChildren();
     meeshoGrid.replaceChildren();
@@ -1062,6 +1076,7 @@
     flipkartMobilesGrid.replaceChildren();
 
     if (!products.length) {
+      showEmptyState(todayGrid, "Today's Amazon deals are being updated. Please check back soon!");
       showEmptyState(grid, "Today's deals are being updated. Please check back soon!");
       showEmptyState(rail, "Trending deals will appear here soon.");
       filterBar.replaceChildren();
@@ -1069,6 +1084,21 @@
       showEmptyState(flipkartGrid, "Flipkart electronics will appear here once added.");
       showEmptyState(flipkartMobilesGrid, "Flipkart mobile deals will appear here once added.");
       return;
+    }
+
+    // Use India time for the daily collection. Dated deals roll into the main catalogue automatically the next day.
+    const todayKey = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Kolkata", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
+    const dateLabel = document.getElementById("bb-today-date");
+    if (dateLabel) dateLabel.textContent = " · " + new Intl.DateTimeFormat("en-IN", { timeZone: "Asia/Kolkata", day: "numeric", month: "short", year: "numeric" }).format(new Date());
+    const isAmazon = product => ["amazon.in", "amazon"].includes(safeText(product.Store, "").trim().toLowerCase());
+    const isOtherStore = product => ["meesho", "flipkart"].includes(safeText(product.Store, "").trim().toLowerCase());
+    todaysAmazonDeals = products.filter(product => isAmazon(product) && safeText(product.DealDate, "") === todayKey);
+    mainProducts = products.filter(product => !isOtherStore(product) && !(isAmazon(product) && safeText(product.DealDate, "") === todayKey));
+
+    if (todaysAmazonDeals.length) {
+      todaysAmazonDeals.forEach(function (product) { todayGrid.appendChild(createCard(product)); });
+    } else {
+      showEmptyState(todayGrid, "New Amazon deals are coming soon. Please check back tomorrow!");
     }
 
     mainProducts.forEach(function (product) {
