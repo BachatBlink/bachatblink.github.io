@@ -1020,7 +1020,7 @@ h1, h2, h3, .bb-hero-title, .bb-section-heading h2, .bb-product-title, .bb-logo-
   overviewModal.addEventListener("click", function (event) { if (event.target === overviewModal) closeProductOverview(); });
   document.addEventListener("keydown", function (event) { if (event.key === "Escape" && overviewModal.classList.contains("open")) closeProductOverview(); });
 
-  function createCard(product) {
+  function createCard(product, showDiscountBadge = false) {
     const card = makeElement("article", "", "bb-product-card");
     card.tabIndex = 0;
     card.setAttribute("role", "button");
@@ -1035,7 +1035,7 @@ h1, h2, h3, .bb-hero-title, .bb-section-heading h2, .bb-product-title, .bb-logo-
     const hasMrp = Number.isFinite(mrp) && mrp > 0;
 
     const isAmazonProduct = safeText(product.Store, "").trim().toLowerCase() === "amazon.in" || safeText(product.Store, "").trim().toLowerCase() === "amazon";
-    if (!isAmazonProduct && hasCurrent && hasMrp && mrp > current) {
+    if (showDiscountBadge && hasCurrent && hasMrp && mrp > current) {
       card.appendChild(makeElement(
         "span",
         Math.round(((mrp - current) / mrp) * 100) + "% OFF",
@@ -1146,13 +1146,13 @@ h1, h2, h3, .bb-hero-title, .bb-section-heading h2, .bb-product-title, .bb-logo-
     if (dateLabel) dateLabel.textContent = " · " + todaysAmazonDeals.length + " handpicked offers";
 
     if (todaysAmazonDeals.length) {
-      todaysAmazonDeals.forEach(function (product) { todayGrid.appendChild(createCard(product)); });
+      todaysAmazonDeals.forEach(function (product) { todayGrid.appendChild(createCard(product, true)); });
     } else {
       showEmptyState(todayGrid, "New Amazon deals are coming soon. Please check back tomorrow!");
     }
 
     mainProducts.forEach(function (product) {
-      grid.appendChild(createCard(product));
+      grid.appendChild(createCard(product, true));
     });
 
     // Keep Flipkart products in their own section, separate from Amazon and Meesho.
