@@ -591,6 +591,46 @@
 @media(max-width:650px){.bb-overview-panel{grid-template-columns:1fr;max-height:94vh}.bb-overview-image{min-height:210px;padding:20px;border-radius:24px 24px 0 0}.bb-overview-image img{max-height:220px}.bb-overview-info{padding:22px}.bb-overview-info h2{font-size:19px}.bb-overview-price{font-size:26px}}
 @media(prefers-reduced-motion:reduce){.bb-product-card,.bb-product-image img,.bb-overview-modal,.bb-overview-panel{animation:none!important;transition:none!important}}
 </style>
+
+<style id="bb-premium-shopping-refresh">
+/* Premium shopping section titles */
+.bb-section-heading{position:relative;align-items:center;gap:14px;margin-bottom:10px;padding:0 0 12px;border-bottom:1px solid #e8edf5}
+.bb-section-heading h2{position:relative;display:inline-flex;align-items:center;gap:10px;font-size:25px;font-weight:800;letter-spacing:-.65px;color:#102b4f;background:linear-gradient(100deg,#102b4f 0%,#245b98 65%,#b77908 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.bb-section-heading h2:before{content:"";display:inline-block;width:5px;height:27px;border-radius:8px;background:linear-gradient(180deg,#f6bd45,#d18a08);box-shadow:0 3px 10px rgba(209,138,8,.22)}
+.bb-section-heading h2:after{content:"";position:absolute;left:15px;bottom:-13px;width:58px;height:3px;border-radius:8px;background:linear-gradient(90deg,#e6a323,#f8d88b)}
+.bb-section-heading a{border:1px solid #dce8f7;background:linear-gradient(135deg,#f7faff,#eaf2ff);box-shadow:0 3px 10px rgba(18,59,112,.06)}
+.bb-section-sub{font-size:13px;line-height:1.6;color:#718096;margin:2px 0 16px}
+.bb-live-grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}
+.bb-product-card{flex:0 0 232px;padding:13px;border-radius:16px}
+.bb-product-image{height:174px;margin-bottom:11px;padding:8px}
+.bb-product-image img{max-height:154px}
+.bb-product-title{font-size:13px;line-height:1.4;min-height:37px;margin-bottom:9px}
+.bb-product-price{font-size:20px}
+.bb-product-mrp{font-size:12px}
+.bb-product-saving{font-size:11px;margin:5px 0 11px}
+.bb-buy-button{padding:11px 9px;font-size:12px;border-radius:10px}
+.bb-discount-badge{top:10px;left:10px;padding:4px 8px;font-size:10px}
+.bb-overview-hint{font-size:9px;margin:7px 0 8px}
+#bb-todays-deals .bb-section-heading h2:before{background:linear-gradient(180deg,#f8c34f,#e39b16)}
+#bb-trending .bb-section-heading h2:before{background:linear-gradient(180deg,#f08b56,#d94b36)}
+#bb-latest-deals .bb-section-heading h2:before{background:linear-gradient(180deg,#6ea7e8,#245b98)}
+#bb-flipkart-deals .bb-section-heading h2:before{background:linear-gradient(180deg,#62b5a0,#16846d)}
+#bb-meesho-deals .bb-section-heading h2:before{background:linear-gradient(180deg,#e98caf,#c94c83)}
+@media(max-width:1100px){.bb-live-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:700px){
+ .bb-section-heading h2{font-size:19px;letter-spacing:-.35px}
+ .bb-section-heading h2:before{height:22px;width:4px}
+ .bb-section-heading{padding-bottom:10px}
+ .bb-live-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+ .bb-product-card{padding:10px;border-radius:13px}
+ .bb-product-image{height:132px;padding:7px}
+ .bb-product-image img{max-height:116px}
+ .bb-product-title{font-size:12px;min-height:34px}
+ .bb-product-price{font-size:18px}
+ .bb-buy-button{font-size:11px;padding:10px 7px}
+}
+</style>
+
 </head>
 <body>
 
@@ -682,7 +722,7 @@
     <!-- DAILY AMAZON DEALS: today's dated collection moves into the catalogue automatically on the next date -->
     <section class="bb-section" id="bb-todays-deals">
       <div class="bb-section-heading">
-        <h2>🔥 Today's Amazon Deals <span id="bb-today-date" style="font-size:13px;font-weight:700;color:#64748b;"></span></h2>
+        <h2>Today’s Amazon Deals <span id="bb-today-date" style="font-size:13px;font-weight:700;color:#64748b;"></span></h2>
         <span style="font-size:12px;font-weight:700;color:#16804a;">20 fresh picks daily</span>
       </div>
       <p class="bb-section-sub">Fresh Amazon offers selected for today. Yesterday's collection stays in the full product catalogue.</p>
@@ -694,7 +734,7 @@
     <!-- TRENDING DEALS SLIDER -->
     <section class="bb-section" id="bb-trending">
       <div class="bb-section-heading">
-        <h2>🔥 Latest Trending Deals</h2>
+        <h2>Latest Trending Deals</h2>
         <a href="#bb-latest-deals">View All Deals →</a>
       </div>
       <p class="bb-section-sub">Fast-selling deals shoppers are grabbing right now.</p>
@@ -713,7 +753,7 @@
     <!-- LATEST DEALS GRID -->
     <section class="bb-section" id="bb-latest-deals">
       <div class="bb-section-heading">
-        <h2>🛍️ Latest Curated Offers</h2>
+        <h2>Latest Curated Offers</h2>
       </div>
       <p class="bb-section-sub">Filter by store or category—prices and availability are subject to change.</p>
       <div id="bb-filter-bar" class="bb-filter-bar"></div>
@@ -729,9 +769,9 @@
     <!-- FLIPKART DEALS - SEPARATE FROM AMAZON AND MEESHO -->
     <section class="bb-section" id="bb-flipkart-deals">
       <div class="bb-section-heading">
-        <h2>🛒 Flipkart Deals</h2>
+        <h2>Electronics &amp; Accessories</h2>
       </div>
-      <p class="bb-section-sub">Trending Flipkart offers across mobiles, electronics and accessories. These are direct product links, not affiliate offers. Prices may change.</p>
+      <p class="bb-section-sub">Explore mobile phones, gadgets and everyday tech accessories. Prices and availability may change.</p>
       <h3 style="margin:18px 0 12px;color:var(--navy-dark);">📱 Mobiles – Huge Discounts</h3>
       <div id="bb-flipkart-mobiles" class="bb-live-grid">
         <div class="bb-skeleton"></div>
@@ -749,7 +789,7 @@
     <!-- MEESHO DEALS - SEPARATE FROM AMAZON AND OTHER STORE DEALS -->
     <section class="bb-section" id="bb-meesho-deals">
       <div class="bb-section-heading">
-        <h2>🛒 Meesho Finds Under ₹2,000</h2>
+        <h2>Meesho Finds Under ₹2,000</h2>
       </div>
       <p class="bb-section-sub">Budget-friendly gadgets and mobile accessories from Meesho. These are direct product links, not affiliate offers.</p>
       <div id="bb-meesho-products" class="bb-live-grid">
