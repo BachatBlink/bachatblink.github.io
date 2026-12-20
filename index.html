@@ -8,7 +8,7 @@
   <meta name="description" content="Blink and Save! Discover curated lightning deals, massive discounts, and price drops across Amazon, Flipkart, Myntra, AJIO, Meesho, and Croma." />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
       --navy-dark: #091d3a;
@@ -32,7 +32,7 @@
     html { scroll-behavior: smooth; }
     body {
       margin: 0;
-      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-family: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
       background: var(--bg);
       color: var(--text-main);
       -webkit-font-smoothing: antialiased;
@@ -648,6 +648,15 @@
 @media(prefers-reduced-motion:reduce){
   .bb-product-card{animation:none;border-color:#d6a43b}
 }
+
+/* Premium typography refresh: refined display headings + clean readable body */
+body, button, input, select, textarea { font-family: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif; }
+h1, h2, h3, .bb-hero-title, .bb-section-heading h2, .bb-product-title, .bb-logo-text {
+  font-family: 'Outfit', 'Manrope', sans-serif;
+  letter-spacing: -0.035em;
+}
+.bb-product-title { font-weight: 600; }
+.bb-section-heading h2 { font-weight: 700; letter-spacing: -0.04em; }
 </style>
 
 </head>
