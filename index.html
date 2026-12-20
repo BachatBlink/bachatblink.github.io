@@ -672,7 +672,7 @@
           <span class="bb-hero-tag">⚡ BACHATBLINK EXCLUSIVE</span>
           <h2>Discover Great Deals.<br>Save More Every Day.</h2>
           <p>Handpicked price drops, lightning offers, and top-rated finds across India's most trusted shopping sites.</p>
-          <a class="bb-hero-btn" href="#bb-trending">EXPLORE TODAY'S DEALS →</a>
+          <a class="bb-hero-btn" href="#bb-todays-deals">EXPLORE TODAY'S DEALS →</a>
         </div>
         <div class="bb-hero-decor">🛍️</div>
       </div>
@@ -804,7 +804,7 @@
           <div class="bb-footer-links">
             <a href="/">Home</a>
             <a href="/about.html">About BachatBlink</a>
-            <a href="#bb-trending">Trending Deals</a>
+            <a href="#bb-todays-deals">Today’s Amazon Deals</a>
             <a href="#bb-latest-deals">Latest Offers</a>
           </div>
         </div>
@@ -919,7 +919,7 @@
         grid,
         "Deals could not be loaded. Please check that products.csv is uploaded beside index.html."
       );
-      showEmptyState(rail, "Trending deals will appear here once the product catalogue loads.");
+      if (rail) showEmptyState(rail, "Trending deals will appear here once the product catalogue loads.");
       filterBar.replaceChildren();
     }
   }
@@ -1091,7 +1091,7 @@
   function renderProducts() {
     todayGrid.replaceChildren();
     grid.replaceChildren();
-    rail.replaceChildren();
+    if (rail) rail.replaceChildren();
     meeshoGrid.replaceChildren();
     flipkartGrid.replaceChildren();
     flipkartMobilesGrid.replaceChildren();
@@ -1099,7 +1099,7 @@
     if (!products.length) {
       showEmptyState(todayGrid, "Today's Amazon deals are being updated. Please check back soon!");
       showEmptyState(grid, "Today's deals are being updated. Please check back soon!");
-      showEmptyState(rail, "Trending deals will appear here soon.");
+      if (rail) showEmptyState(rail, "Trending deals will appear here soon.");
       filterBar.replaceChildren();
       showEmptyState(meeshoGrid, "Meesho finds will appear here once added.");
       showEmptyState(flipkartGrid, "Flipkart electronics will appear here once added.");
@@ -1108,14 +1108,14 @@
     }
 
     // Use India time for the daily collection. Dated deals roll into the main catalogue automatically the next day.
-    const dateLabel = document.getElementById("bb-today-date");
-    if (dateLabel) dateLabel.textContent = " · " + todaysAmazonDeals.length + " handpicked offers";
     const isAmazon = product => ["amazon.in", "amazon"].includes(safeText(product.Store, "").trim().toLowerCase());
     const isOtherStore = product => ["meesho", "flipkart"].includes(safeText(product.Store, "").trim().toLowerCase());
     // Keep every explicitly dated Amazon collection product in Today’s Amazon Deals.
     const isTodaysCollection = product => isAmazon(product) && /^\d{4}-\d{2}-\d{2}$/.test(safeText(product.DealDate, ""));
     todaysAmazonDeals = products.filter(isTodaysCollection);
     mainProducts = products.filter(product => !isOtherStore(product) && !isTodaysCollection(product));
+    const dateLabel = document.getElementById("bb-today-date");
+    if (dateLabel) dateLabel.textContent = " · " + todaysAmazonDeals.length + " handpicked offers";
 
     if (todaysAmazonDeals.length) {
       todaysAmazonDeals.forEach(function (product) { todayGrid.appendChild(createCard(product)); });
@@ -1157,7 +1157,7 @@
 
     // Trending rail contains only non-Meesho products.
     [...mainProducts].reverse().slice(0, 10).forEach(function (product) {
-      rail.appendChild(createCard(product));
+      if (rail) rail.appendChild(createCard(product));
     });
 
     renderFilters();
