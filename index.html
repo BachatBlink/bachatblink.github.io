@@ -612,7 +612,7 @@
 .bb-discount-badge{top:10px;left:10px;padding:4px 8px;font-size:10px}
 .bb-overview-hint{font-size:9px;margin:7px 0 8px}
 #bb-todays-deals .bb-section-heading h2:before{background:linear-gradient(180deg,#f8c34f,#e39b16)}
-#bb-trending .bb-section-heading h2:before{background:linear-gradient(180deg,#f08b56,#d94b36)}
+
 #bb-latest-deals .bb-section-heading h2:before{background:linear-gradient(180deg,#6ea7e8,#245b98)}
 #bb-flipkart-deals .bb-section-heading h2:before{background:linear-gradient(180deg,#62b5a0,#16846d)}
 #bb-meesho-deals .bb-section-heading h2:before{background:linear-gradient(180deg,#e98caf,#c94c83)}
@@ -725,28 +725,9 @@
         <h2>Today’s Amazon Deals <span id="bb-today-date" style="font-size:13px;font-weight:700;color:#64748b;"></span></h2>
         <span style="font-size:12px;font-weight:700;color:#16804a;">20 fresh picks daily</span>
       </div>
-      <p class="bb-section-sub">Fresh Amazon offers selected for today. Yesterday's collection stays in the full product catalogue.</p>
+      <p class="bb-section-sub">20 handpicked Amazon offers in one place. Tap any product to see its details and shop the deal.</p>
       <div id="bb-todays-deals-grid" class="bb-live-grid">
         <div class="bb-skeleton"></div><div class="bb-skeleton"></div><div class="bb-skeleton"></div><div class="bb-skeleton"></div>
-      </div>
-    </section>
-
-    <!-- TRENDING DEALS SLIDER -->
-    <section class="bb-section" id="bb-trending">
-      <div class="bb-section-heading">
-        <h2>Latest Trending Deals</h2>
-        <a href="#bb-latest-deals">View All Deals →</a>
-      </div>
-      <p class="bb-section-sub">Fast-selling deals shoppers are grabbing right now.</p>
-      <div class="bb-rail-wrapper">
-        <button class="bb-rail-arrow left" aria-label="Scroll left">‹</button>
-        <div id="bb-trending-rail" class="bb-rail">
-          <div class="bb-product-card bb-skeleton"></div>
-          <div class="bb-product-card bb-skeleton"></div>
-          <div class="bb-product-card bb-skeleton"></div>
-          <div class="bb-product-card bb-skeleton"></div>
-        </div>
-        <button class="bb-rail-arrow right" aria-label="Scroll right">›</button>
       </div>
     </section>
 
@@ -1127,13 +1108,14 @@
     }
 
     // Use India time for the daily collection. Dated deals roll into the main catalogue automatically the next day.
-    const todayKey = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Kolkata", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
     const dateLabel = document.getElementById("bb-today-date");
-    if (dateLabel) dateLabel.textContent = " · " + new Intl.DateTimeFormat("en-IN", { timeZone: "Asia/Kolkata", day: "numeric", month: "short", year: "numeric" }).format(new Date());
+    if (dateLabel) dateLabel.textContent = " · " + todaysAmazonDeals.length + " handpicked offers";
     const isAmazon = product => ["amazon.in", "amazon"].includes(safeText(product.Store, "").trim().toLowerCase());
     const isOtherStore = product => ["meesho", "flipkart"].includes(safeText(product.Store, "").trim().toLowerCase());
-    todaysAmazonDeals = products.filter(product => isAmazon(product) && safeText(product.DealDate, "") === todayKey);
-    mainProducts = products.filter(product => !isOtherStore(product) && !(isAmazon(product) && safeText(product.DealDate, "") === todayKey));
+    // Keep every explicitly dated Amazon collection product in Today’s Amazon Deals.
+    const isTodaysCollection = product => isAmazon(product) && /^\d{4}-\d{2}-\d{2}$/.test(safeText(product.DealDate, ""));
+    todaysAmazonDeals = products.filter(isTodaysCollection);
+    mainProducts = products.filter(product => !isOtherStore(product) && !isTodaysCollection(product));
 
     if (todaysAmazonDeals.length) {
       todaysAmazonDeals.forEach(function (product) { todayGrid.appendChild(createCard(product)); });
