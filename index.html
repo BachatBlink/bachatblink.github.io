@@ -629,6 +629,25 @@
  .bb-product-price{font-size:18px}
  .bb-buy-button{font-size:11px;padding:10px 7px}
 }
+
+/* Subtle premium blinking border on every product card, across all stores */
+.bb-product-card{
+  border:1.5px solid #d6a43b;
+  animation:bbProductBorderBlink 2.8s ease-in-out infinite;
+}
+@keyframes bbProductBorderBlink{
+  0%,100%{
+    border-color:#d6a43b;
+    box-shadow:0 0 0 1px rgba(214,164,59,.16),0 5px 16px rgba(18,59,112,.07);
+  }
+  50%{
+    border-color:#397ac2;
+    box-shadow:0 0 0 2px rgba(57,122,194,.20),0 7px 20px rgba(18,59,112,.12);
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  .bb-product-card{animation:none;border-color:#d6a43b}
+}
 </style>
 
 </head>
