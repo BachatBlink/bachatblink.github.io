@@ -659,6 +659,32 @@ h1, h2, h3, .bb-hero-title, .bb-section-heading h2, .bb-product-title, .bb-logo-
 .bb-section-heading h2 { font-weight: 700; letter-spacing: -0.04em; }
 </style>
 
+<style id="bb-premium-product-glow">
+/* Soft studio lighting for all product images */
+.bb-product-card .bb-product-image {
+  position: relative;
+  isolation: isolate;
+  background: radial-gradient(ellipse at 50% 48%, #ffffff 20%, #f1f7ff 65%, #e5edfa 100%);
+  box-shadow: inset 0 0 18px rgba(59, 130, 246, .12), 0 0 10px rgba(212, 164, 59, .14);
+  border: 1px solid rgba(212, 164, 59, .32);
+  transition: box-shadow .35s ease, border-color .35s ease;
+}
+.bb-product-card .bb-product-image img {
+  filter: drop-shadow(0 5px 8px rgba(18, 59, 112, .20)) drop-shadow(0 0 6px rgba(218, 165, 32, .18));
+  transition: transform .4s ease, filter .4s ease;
+}
+.bb-product-card:hover .bb-product-image,
+.bb-product-card:focus-visible .bb-product-image {
+  border-color: #d6a43b;
+  box-shadow: inset 0 0 22px rgba(59, 130, 246, .18), 0 0 17px rgba(212, 164, 59, .35);
+}
+.bb-product-card:hover .bb-product-image img {
+  filter: drop-shadow(0 8px 10px rgba(18, 59, 112, .25)) drop-shadow(0 0 9px rgba(218, 165, 32, .32));
+}
+@media (prefers-reduced-motion: reduce) {
+  .bb-product-card .bb-product-image, .bb-product-card .bb-product-image img { transition: none; }
+}
+</style>
 </head>
 <body>
 
